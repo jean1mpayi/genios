@@ -1,0 +1,46 @@
+{% load tailwind_tags %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% tailwind_css %}
+  <title>Mon profil</title>
+</head>
+<body class="bg-gray-50 min-h-screen flex items-start justify-center py-10 p-2">
+  <div class="max-w-3xl w-400 bg-white shadow-md rounded-lg p-6 m-4 border border-gray-200 p-4 m-4 shadow-xl">
+    <div class="flex items-center space-x-6">
+      
+      <div>
+        <h1 class="text-2xl font-semibold text-gray-800">
+          {{ user_obj.first_name }} {{ user_obj.last_name }} <span class="text-gray-500 text-base">(@{{ user_obj.username }})</span>
+        </h1>
+        <p class="text-gray-600">{{ user_obj.email }}</p>
+      </div>
+      <div class="ml-auto">
+        <a href="{% url 'plaque:profile_edit' %}" class="inline-flex items-center px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700">Modifier</a>
+      </div>
+    </div>
+    <hr class="p-2 m-4">
+    <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="p-4 bg-gray-50 rounded">
+        <h2 class="text-sm text-gray-500 mb-2">Téléphone</h2>
+        <p class="text-gray-800">{{ profile.phone_number|default:"Non renseigné" }}</p>
+      </div>
+
+      <div class="p-4 bg-gray-50 rounded">
+        <h2 class="text-sm text-gray-500 mb-2">Matricule</h2>
+        <p class="text-gray-800">{{ profile.matricule|default:"Non renseigné" }}</p>
+      </div>
+
+      <div class="p-4 bg-gray-50 rounded md:col-span-2">
+        <h2 class="text-sm text-gray-500 mb-2">Informations supplémentaires</h2>
+        <ul class="text-gray-800 space-y-1">
+          <li>Compte créé : {{ user_obj.date_joined|date:"Y-m-d H:i" }}</li>
+          <li>Dernière connexion : {{ user_obj.last_login|default:"Jamais" }}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

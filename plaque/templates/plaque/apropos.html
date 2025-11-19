@@ -1,0 +1,37 @@
+{% load static %}
+{% load tailwind_tags %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
+
+    {% tailwind_css %}
+    <title>Document</title>
+    
+</head>
+<body>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+
+<h1 class="p-3 text-xl">Apropos de <a class="font-bold" href="#">{{ plaque.nom_conducteur }}</a></h1>
+<div class="m-4 w-300 gap-4 flex flex-col items-center justify-center">
+    <a href="#" class="flex flex-col items-center shadow-xl  p-6 border border-default rounded-xl p-3  md:flex-row md:max-w-xl md:flex-row md:max-w-xl">
+    <img class="object-cover w-full rounded-base h-64 md:h-auto md:w-48 mb-4 md:mb-0 border boder-black rounded-xl" src="{{ plaque.photo.url }}" alt="profil conducteur">
+    <div class="flex flex-col justify-between md:p-4 leading-normal">
+<h1>Nom : {{ plaque.nom_conducteur }}</h1>
+<h1>Prenom : {{ plaque.prenom_conducteur }}</h1>
+<h1>Date de naissance : {{ plaque.date_de_naissance }}</h1>
+<h1>Numero du permis : {{ plaque.numero_permis }}</h1>
+<h1>matricule : {{ plaque.matricule }}</h1>
+<h1>date_ex_permis : {{ plaque.date_ex_permis }}</h1>
+        
+    </div>
+    
+</a>
+<a class="flex text-white w-48 font-bold bg-green-500 p-2 rounded-xl items-center justify-center m-6" href="#">casier</a>
+</div>
+
+
+</body>
+</html>
